@@ -1,43 +1,46 @@
 # TronFlow
 
-TronFlow is a GitHub Pages-ready, static Telegram mini app discovery directory. The current implementation is a polished front-end prototype with search, category filters, sorting, favorites, listing details, a submission form, a reusable listing template, product overview, and an FAQ.
+TronFlow is a responsive, GitHub Pages-ready **earning-platform interface prototype**. It demonstrates a professional rewards dashboard with sample daily check-ins, daily tasks, a timed hourly activity, referral UI, activity history, a mock withdrawal-request flow, and terms/safety information.
 
 ## Run locally
 
-Open `index.html` in a modern browser or serve this folder with a static web server. There is no build step or external JavaScript dependency.
+Open `index.html` in a modern browser or serve the repository root with a static web server. No build step, external JavaScript dependency, wallet library, or backend is required.
 
 ## Publish with GitHub Pages
 
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Choose `main` and `/ (root)`, then save.
-4. Wait for the deployment. GitHub displays the published URL in the Pages settings.
+4. Wait for the deployment. GitHub displays the published URL in Pages settings.
 
 The site entry point is `index.html`.
 
-## Included features
+## Prototype features
 
-- Responsive corporate-style directory landing page with an overview, features, and FAQ.
-- Search across app names, descriptions, categories, and tags.
-- Category filters, featured/name/recent sorting, and browser-local favorites.
-- Listing detail dialog, link validation, submission form, and copyable listing template.
-- Accessible labels, keyboard dismissal for the dialog, and reduced-motion support.
+- Responsive dashboard with overview cards, task and activity navigation, referral preview, withdrawal preview, and terms.
+- Daily check-in with a consecutive-day streak calculated by UTC calendar day.
+- Sample daily task claims and an hourly activity with a one-hour cooldown.
+- Browser-local activity history and progress, plus a reset control.
+- Copyable sample referral link, with no referral attribution or tracking.
+- Mock withdrawal request form and local request history.
+- Accessible buttons, responsive mobile navigation, and reduced-motion support.
 
-## Important prototype limitations
+## Critical limitations
 
-- The built-in cards are explicitly labeled illustrative concepts. They are not claims about live apps and have no launch URLs.
-- User submissions and favorites are stored in the visitor's browser with `localStorage`; they are not public, shared, moderated, or backed up. Clearing browser data removes them.
-- A production multi-user directory requires a backend or content repository, moderation/review, abuse protection, and an operator privacy policy. This static site does not implement those services.
-- TronFlow does not provide, verify, or guarantee rewards, earnings, wallet connections, or payouts. Do not enter credentials, wallet seed phrases, private keys, or other secrets.
-- Telegram is a third-party service. This independent directory is not affiliated with or endorsed by Telegram.
+This is **not a live earning or payment service**. Every displayed credit is fictional demo data with no cash or token value. Tasks are not independently verified. Referral signups are not tracked. A mock withdrawal request does not submit to an operator and does not send funds. No wallet is connected, no deposit is accepted, and no blockchain transaction occurs. Do not provide a real wallet address, credentials, private keys, recovery phrases, or other sensitive information.
 
-## Listing template
+The site stores demo state in browser `localStorage` only. It is not associated with a user account, is not synchronized to a server, and can be removed by clearing browser data or using **Reset demo data**. This implementation deliberately makes no claim that any real reward, earning, or payout function is operational.
 
-```text
-Name: [App or game name]
-Category: [Arcade | Puzzle | Strategy | Casual | Social]
-Telegram URL: https://t.me/[public_bot_or_app]
-Description: [One or two factual sentences]
-Tags: [up to five comma-separated tags]
-Icon: [one emoji]
-```
+## What production would still require
+
+A real, multi-user rewards service cannot be completed as a static HTML site. Before offering real-value rewards or payouts, the project would need, at minimum:
+
+- A secure backend, authentication, authorization, and server-side session management.
+- A server-authoritative ledger with idempotent reward processing and audit logs.
+- Server-verified task completion, daily/hourly eligibility rules, UTC/time-zone policy, and anti-bot/anti-abuse controls.
+- Secure referral attribution, consent, fraud checks, and transparent eligibility terms.
+- A properly operated payout provider or audited blockchain integration, treasury controls, transaction reconciliation, and customer support.
+- Privacy disclosures, data retention and deletion workflows, incident response, and jurisdiction-specific legal/compliance review.
+- Tests, monitoring, backups, rate limits, secure secret management, and an operator responsible for resolving disputes.
+
+Do not enable real payouts by only changing the front-end labels. Any live reward program needs the services and independent review above. This prototype is not affiliated with or endorsed by Telegram or the TRON network.
