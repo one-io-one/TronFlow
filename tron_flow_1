@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03081C">
+<title>TRON FLOW — Play • Earn • Grow</title>
+<style>
+:root{
+  --bg:#03081c;
+  --bg-deep:#020512;
+  --panel:rgba(7,17,46,.84);
+  --panel-solid:#081438;
+  --raised:rgba(11,25,64,.88);
+  --text:#ffffff;
+  --muted:#b9ceff;
+  --subtle:#7b97d4;
+  --cyan:#00e5ff;
+  --cyan-deep:#0099ff;
+  --blue:#1668ff;
+  --lime:#9eff00;
+  --lime-deep:#58c900;
+  --violet:#9d1eff;
+  --magenta:#d42bff;
+  --gold:#ffb800;
+  --orange:#ff7a00;
+  --border:rgba(0,229,255,.22);
+  --shadow:0 24px 64px rgba(0,4,18,.68);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font:14px/1.45 Inter,Manrope,system-ui,-apple-system,Segoe UI,sans-serif;
+  background:
+    radial-gradient(ellipse 75% 42% at 18% 0%, rgba(0,216,255,.28) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 40% at 88% 12%, rgba(168,40,255,.26) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 45% at 50% 100%, rgba(0,140,255,.28) 0%, transparent 65%),
+    linear-gradient(180deg,#030921 0%,#040c29 48%,#03081e 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+/* Cosmic starfield & light-streak backdrop */
+.cosmic-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.cosmic-bg:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 16%, #ffffff 70%, transparent),
+    radial-gradient(2px 2px at 28% 8%, #00e5ff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 46% 22%, #b9ceff 70%, transparent),
+    radial-gradient(2px 2px at 68% 11%, #d42bff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 84% 26%, #ffffff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 64%, #00e5ff 70%, transparent),
+    radial-gradient(2px 2px at 76% 74%, #9eff00 70%, transparent),
+    radial-gradient(1.5px 1.5px at 52% 84%, #ffffff 70%, transparent);
+  opacity:.72;
+}
+.cosmic-streak-top{
+  position:absolute;
+  top:-90px;
+  left:-8%;
+  width:72%;
+  height:260px;
+  background:linear-gradient(115deg,rgba(0,229,255,.32),rgba(22,104,255,.14) 55%,transparent 78%);
+  filter:blur(34px);
+  transform:rotate(-8deg);
+}
+.cosmic-streak-bottom{
+  position:absolute;
+  bottom:-90px;
+  right:-10%;
+  width:85%;
+  height:250px;
+  background:linear-gradient(160deg,transparent 15%,rgba(212,43,255,.28) 52%,rgba(0,229,255,.34) 88%);
+  filter:blur(38px);
+}
+.cosmic-crystals{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:95px;
+  pointer-events:none;
+  z-index:0;
+  opacity:.75;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.app{
+  position:relative;
+  z-index:1;
+  max-width:1460px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:18px;
+}
+.shell{
+  display:grid;
+  grid-template-columns:228px minmax(0,1fr);
+  min-height:calc(100vh - 36px);
+  background:rgba(4,11,34,.78);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(0,229,255,.22);
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Sidebar */
+.sidebar{
+  background:linear-gradient(180deg,rgba(6,16,46,.95),rgba(4,10,30,.96));
+  border-right:1px solid rgba(0,229,255,.16);
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.nav-label{
+  color:#6c8bc7;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:0 10px;
+  margin-bottom:6px;
+}
+.nav{display:grid;gap:5px}
+.nav button{
+  border:1px solid transparent;
+  background:transparent;
+  color:#9bb6ea;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:700;
+  transition:all .2s ease;
+}
+.nav button:hover,.nav button.active{
+  background:linear-gradient(90deg,rgba(0,229,255,.18),rgba(157,30,255,.12));
+  border-color:rgba(0,229,255,.38);
+  color:#ffffff;
+  box-shadow:0 4px 18px rgba(0,229,255,.12);
+}
+.nav button.active .ico{
+  color:var(--cyan);
+  filter:drop-shadow(0 0 8px rgba(0,229,255,.75));
+}
+.ico{
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#7998d4;
+  flex:none;
+}
+.ico svg{width:18px;height:18px;stroke-width:1.9}
+.side-bottom{
+  margin-top:auto;
+  background:linear-gradient(145deg,rgba(11,28,72,.9),rgba(18,16,56,.9));
+  border:1px solid rgba(0,229,255,.24);
+  padding:14px;
+  border-radius:16px;
+}
+.side-bottom strong{display:block;margin-bottom:4px;font-size:13px}
+.side-bottom p{color:var(--muted);font-size:11.5px;margin:0 0 11px}
+
+/* TRON FLOW Reference Logo Lockup */
+.tf-logo-lockup{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  user-select:none;
+}
+.tf-ribbon-icon{
+  width:52px;
+  height:42px;
+  flex:none;
+  filter:drop-shadow(0 0 14px rgba(0,229,255,.45)) drop-shadow(0 4px 12px rgba(212,43,255,.35));
+}
+.tf-logo-divider{
+  width:1.5px;
+  height:36px;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.45),transparent);
+  flex:none;
+}
+.tf-wordmark-wrap{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+.tf-wordmark{
+  font-size:22px;
+  font-weight:950;
+  font-style:italic;
+  letter-spacing:-.4px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  text-shadow:0 2px 14px rgba(0,0,0,.55);
+}
+.tf-wordmark .tron{color:#ffffff}
+.tf-wordmark .flow{
+  color:#9eff00;
+  text-shadow:0 0 18px rgba(158,255,0,.45);
+}
+.tf-tagline{
+  margin-top:4px;
+  font-size:8.5px;
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:2.4px;
+  color:#dce8ff;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.tf-tagline .dot-cyan{color:#00e5ff;font-style:normal}
+.tf-tagline .dot-lime{color:#9eff00;font-style:normal}
+
+/* Main Content Area */
+.main{padding:20px 24px 36px;min-width:0}
+
+/* Top Utility Bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.top-left{display:flex;align-items:center;gap:14px}
+.search{position:relative;width:270px}
+.search input{
+  width:100%;
+  background:rgba(7,19,52,.85);
+  border:1px solid rgba(0,229,255,.25);
+  border-radius:12px;
+  padding:9px 13px 9px 36px;
+  color:#fff;
+  outline:none;
+  font-size:13px;
+}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.2)}
+.search-ico{
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--cyan);
+  display:inline-flex;
+  pointer-events:none;
+}
+.search-ico svg{width:15px;height:15px}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.online{
+  color:var(--lime);
+  font-size:11px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:99px;
+  background:rgba(158,255,0,.09);
+  border:1px solid rgba(158,255,0,.28);
+}
+.online-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 10px var(--lime);
+}
+.pill{
+  background:rgba(8,22,60,.9);
+  border:1px solid rgba(0,229,255,.32);
+  border-radius:12px;
+  padding:7px 12px;
+  color:#ffffff;
+  font-size:12.5px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  box-shadow:0 4px 16px rgba(0,229,255,.12);
+}
+.pill svg{width:17px;height:17px}
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#00e5ff,#9d1eff);
+  font-weight:900;
+  border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:0 0 14px rgba(0,229,255,.35);
+}
+
+/* Buttons */
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:9px 15px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(120deg,#1668ff,#00d8ff);
+  box-shadow:0 6px 20px rgba(0,216,255,.28);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:transform .18s ease,filter .18s ease;
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.65;cursor:default;transform:none}
+.btn.lime{
+  background:linear-gradient(120deg,#6ce600,#9eff00);
+  color:#071302;
+  box-shadow:0 6px 20px rgba(158,255,0,.28);
+}
+.btn.ghost{
+  background:rgba(12,29,74,.85);
+  border:1px solid rgba(0,229,255,.3);
+  box-shadow:none;
+  color:#e4eeff;
+}
+.btn.small{padding:7px 12px;font-size:12px}
+
+/* =========================================================
+   REFERENCE IMAGE HERO BANNER CAROUSEL ("Banner Title Here")
+   ========================================================= */
+.ref-hero-banner{
+  position:relative;
+  border-radius:22px;
+  padding:24px 28px 20px;
+  min-height:176px;
+  background:
+    radial-gradient(circle at 82% 48%, rgba(212,43,255,.42) 0%, transparent 44%),
+    radial-gradient(circle at 22% 20%, rgba(0,229,255,.34) 0%, transparent 52%),
+    linear-gradient(105deg, #07337a 0%, #0b2669 48%, #36126e 100%);
+  box-shadow:
+    0 14px 38px rgba(0,8,30,.65),
+    0 0 28px rgba(0,229,255,.24),
+    0 0 32px rgba(212,43,255,.2);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+/* Dual Cyan-to-Magenta Gradient Rim Border */
+.ref-hero-banner:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  padding:1.8px;
+  background:linear-gradient(95deg,#00f0ff 0%,#2684ff 48%,#e038ff 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+/* Top specular light bar */
+.ref-hero-banner:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  width:46%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#9ef8ff,transparent);
+  filter:blur(.5px);
+  pointer-events:none;
+}
+.banner-copy{
+  position:relative;
+  z-index:2;
+  max-width:62%;
+}
+.banner-copy h1{
+  margin:0 0 8px;
+  font-size:clamp(24px,2.8vw,34px);
+  font-weight:900;
+  letter-spacing:-.5px;
+  color:#ffffff;
+  text-shadow:0 2px 14px rgba(0,12,40,.55);
+}
+.banner-copy p{
+  margin:0;
+  font-size:clamp(13px,1.3vw,15.5px);
+  line-height:1.42;
+  color:#cfe2ff;
+  max-width:390px;
+}
+.banner-dots{
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:9px;
+  z-index:3;
+}
+.banner-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  border:0;
+  padding:0;
+  background:rgba(125,165,245,.42);
+  transition:all .22s ease;
+}
+.banner-dot.active{
+  background:#00f0ff;
+  box-shadow:0 0 12px #00f0ff;
+  transform:scale(1.15);
+}
+.banner-mascot{
+  position:relative;
+  z-index:2;
+  width:168px;
+  height:142px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  animation:ghostFloat 3.8s ease-in-out infinite;
+}
+.banner-mascot svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 12px 22px rgba(4,6,26,.65));
+}
+@keyframes ghostFloat{
+  0%,100%{transform:translateY(0px) rotate(-1deg)}
+  50%{transform:translateY(-6px) rotate(1.5deg)}
+}
+
+/* =========================================================
+   "PLAY GAMES" HEADER & ASYMMETRIC BENTO GRID + PLAY HUB
+   ========================================================= */
+.play-section-head{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:6px 0 14px;
+}
+.play-section-head svg{
+  width:26px;
+  height:26px;
+  color:#ffffff;
+  flex:none;
+  filter:drop-shadow(0 0 8px rgba(0,229,255,.45));
+}
+.play-section-head h2{
+  margin:0;
+  font-size:20px;
+  font-weight:850;
+  letter-spacing:-.2px;
+  white-space:nowrap;
+}
+.play-section-line{
+  flex:1;
+  height:1.5px;
+  background:linear-gradient(90deg,rgba(130,175,255,.45),rgba(0,229,255,.12) 65%,transparent);
+}
+
+.bento-arcade{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 152px;
+  gap:14px;
+  align-items:stretch;
+  margin-bottom:18px;
+}
+.bento-games-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+/* 6 Color-Themed Reference Game Cards */
+.ref-game-card{
+  position:relative;
+  border-radius:18px;
+  padding:13px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  box-shadow:0 10px 24px rgba(2,6,22,.5);
+}
+.ref-game-card:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+.ref-game-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  padding:1.4px;
+  background:var(--card-rim);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.ref-game-art{
+  width:72px;
+  height:72px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  position:relative;
+  z-index:1;
+}
+.ref-game-art svg{
+  width:72px;
+  height:72px;
+  overflow:visible;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));
+}
+.ref-game-meta{
+  min-width:0;
+  flex:1;
+  position:relative;
+  z-index:1;
+}
+.ref-game-meta h3{
+  margin:0 0 3px;
+  font-size:15px;
+  font-weight:850;
+  color:#ffffff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ref-game-meta p{
+  margin:0 0 9px;
+  font-size:11px;
+  color:rgba(225,236,255,.78);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.hot-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:5px 15px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:#ffffff;
+  background:var(--pill-bg);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:0 4px 14px var(--pill-glow);
+}
+.hot-pill svg{width:12px;height:12px}
+
+/* Individual Card Color Themes matching Reference Image */
+.theme-blue{
+  background:radial-gradient(circle at 22% 65%,rgba(0,216,255,.34),transparent 58%),linear-gradient(135deg,#0c3178 0%,#071b47 100%);
+  --card-rim:linear-gradient(135deg,#00e5ff,#1d6bff);
+  --pill-bg:linear-gradient(180deg,#1a78ff,#0c4cc9);
+  --pill-glow:rgba(26,120,255,.45);
+}
+.theme-purple{
+  background:radial-gradient(circle at 22% 65%,rgba(195,56,255,.36),transparent 58%),linear-gradient(135deg,#33166e 0%,#180b3b 100%);
+  --card-rim:linear-gradient(135deg,#b44cff,#5925b8);
+  --pill-bg:linear-gradient(180deg,#9b2cff,#6614c9);
+  --pill-glow:rgba(155,44,255,.45);
+}
+.theme-green{
+  background:radial-gradient(circle at 22% 65%,rgba(145,245,25,.34),transparent 58%),linear-gradient(135deg,#254d14 0%,#10260a 100%);
+  --card-rim:linear-gradient(135deg,#8cf519,#2f8c14);
+  --pill-bg:linear-gradient(180deg,#4eb814,#297808);
+  --pill-glow:rgba(78,184,20,.45);
+}
+.theme-orange{
+  background:radial-gradient(circle at 22% 65%,rgba(255,145,0,.38),transparent 58%),linear-gradient(135deg,#592c0a 0%,#291304 100%);
+  --card-rim:linear-gradient(135deg,#ff9d1c,#b84a09);
+  --pill-bg:linear-gradient(180deg,#f57c00,#bf4900);
+  --pill-glow:rgba(245,124,0,.45);
+}
+.theme-indigo{
+  background:radial-gradient(circle at 22% 65%,rgba(162,57,255,.36),transparent 58%),linear-gradient(135deg,#2e1766 0%,#160b38 100%);
+  --card-rim:linear-gradient(135deg,#a64dff,#4b249e);
+  --pill-bg:linear-gradient(180deg,#8b2eff,#5814b8);
+  --pill-glow:rgba(139,46,255,.45);
+}
+.theme-teal{
+  background:radial-gradient(circle at 22% 65%,rgba(0,229,255,.34),transparent 58%),linear-gradient(135deg,#0b424f 0%,#06222b 100%);
+  --card-rim:linear-gradient(135deg,#00e5ff,#0d8299);
+  --pill-bg:linear-gradient(180deg,#0fa3b8,#086778);
+  --pill-glow:rgba(15,163,184,.45);
+}
+
+/* Right Vertical Glowing "Play Hub" Card */
+.play-hub-card{
+  position:relative;
+  border-radius:22px;
+  padding:20px 12px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(0,229,255,.32),transparent 65%),
+    linear-gradient(180deg,#07306e 0%,#061d4a 52%,#083578 100%);
+  border:2px solid #00f0ff;
+  box-shadow:
+    0 0 26px rgba(0,240,255,.42),
+    inset 0 0 24px rgba(0,229,255,.26);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  text-align:center;
+  color:#ffffff;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.play-hub-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 36px rgba(0,240,255,.65),inset 0 0 28px rgba(0,229,255,.38);
+}
+.play-hub-icon{
+  width:68px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  filter:drop-shadow(0 0 14px rgba(0,240,255,.85));
+}
+.play-hub-icon svg{width:64px;height:48px}
+.play-hub-title{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:-.2px;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.play-hub-chevrons{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  filter:drop-shadow(0 0 10px rgba(0,240,255,.85));
+}
+.play-hub-chevrons svg{width:46px;height:22px}
+
+/* =========================================================
+   BOTTOM 3 VIVID GRADIENT ACTION CARDS
+   ========================================================= */
+.quick-cards-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.qcard{
+  position:relative;
+  border:0;
+  border-radius:20px;
+  padding:16px 16px 15px;
+  text-align:left;
+  color:#ffffff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:142px;
+  overflow:hidden;
+  transition:transform .2s ease,filter .2s ease;
+}
+.qcard:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.qcard:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  padding:1.5px;
+  background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(255,255,255,.12));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.qcard-icon{
+  width:66px;
+  height:62px;
+  margin:0 auto 6px;
+  display:grid;
+  place-items:center;
+}
+.qcard-icon svg{
+  width:64px;
+  height:60px;
+  overflow:visible;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+}
+.qcard-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:8px;
+}
+.qcard-bottom strong{
+  display:block;
+  font-size:15.5px;
+  font-weight:900;
+  line-height:1.15;
+}
+.qcard-bottom span{
+  display:block;
+  font-size:11.5px;
+  color:rgba(255,255,255,.86);
+  margin-top:2px;
+}
+.qcard-arrow{
+  font-size:20px;
+  font-weight:900;
+  line-height:1;
+  opacity:.95;
+}
+.qcard-leaderboard{
+  background:linear-gradient(145deg,#ff9e00 0%,#ff3b6b 56%,#c81eff 100%);
+  box-shadow:0 12px 28px rgba(255,68,112,.34);
+}
+.qcard-daily{
+  background:linear-gradient(145deg,#00d8ff 0%,#0072ff 58%,#1638b8 100%);
+  box-shadow:0 12px 28px rgba(0,140,255,.36);
+}
+.qcard-howto{
+  background:linear-gradient(145deg,#a944ff 0%,#6c1eff 58%,#4210b5 100%);
+  box-shadow:0 12px 28px rgba(132,43,255,.36);
+}
+
+/* Dashboard Sub-Panels & Multi-Page Views */
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.section-head h2{font-size:17px;margin:0;letter-spacing:-.2px}
+.section-head a{color:var(--cyan);font-size:12px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{
+  background:var(--raised);
+  border:1px solid rgba(0,229,255,.22);
+  border-radius:16px;
+  padding:14px;
+  position:relative;
+  overflow:hidden;
+}
+.stat .label{font-size:10.5px;color:#9bb6ea;font-weight:800;letter-spacing:.4px}
+.stat .value{font-size:23px;font-weight:900;margin:4px 0 0}
+.stat .symbol{
+  float:right;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:rgba(4,12,36,.75);
+  border:1px solid rgba(0,229,255,.24);
+  display:grid;
+  place-items:center;
+}
+.stat .symbol svg{width:19px;height:19px}
+.c-lime .value{color:var(--lime)}.c-violet .value{color:#d37dff}.c-blue .value{color:#38b6ff}.c-gold .value{color:var(--gold)}
+
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.card{
+  background:var(--panel);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:18px;
+  padding:16px;
+  min-width:0;
+}
+.task-list,.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.task,.game{
+  background:rgba(8,20,54,.88);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:15px;
+  padding:13px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.task-icon,.game-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0f2a66,#08163b);
+  border:1px solid rgba(0,229,255,.32);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.task-icon svg,.game-icon svg{width:22px;height:22px}
+.task h3,.game h3{margin:0 0 3px;font-size:13.5px}
+.task p,.game p{margin:0;color:var(--subtle);font-size:11.5px}
+.task .right{margin-left:auto;text-align:right;white-space:nowrap}
+.reward{color:var(--lime);font-weight:850;font-size:12px;display:block;margin-bottom:5px}
+
+.page{display:none}.page.active{display:block}
+.page-title{font-size:24px;font-weight:900;margin:4px 0 4px}.page-desc{color:var(--muted);margin:0 0 18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input,.toolbar select,.field input,.field select{
+  background:rgba(6,16,44,.92);
+  color:#fff;
+  border:1px solid rgba(0,229,255,.26);
+  border-radius:11px;
+  padding:10px 12px;
+  outline:none;
+}
+.toolbar input{flex:1;min-width:170px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#b9ceff;font-weight:700}.field input,.field select{width:100%}
+.balance-box{
+  background:linear-gradient(120deg,#08347a,#142366 60%,#3b1270);
+  border:1px solid rgba(0,229,255,.4);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:15px;
+}
+.balance-box .amount{font-size:32px;font-weight:900;color:var(--lime)}
+.table{width:100%;border-collapse:collapse;font-size:12.5px}
+.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid rgba(0,229,255,.15)}
+.table th{color:#8eb0f0;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px}
+.status{display:inline-block;border-radius:20px;padding:3px 9px;background:rgba(158,255,0,.16);color:var(--lime);font-size:10.5px;font-weight:800}
+.empty{padding:28px;text-align:center;color:var(--subtle)}
+.notice{font-size:11.5px;color:#9bb6ea;line-height:1.5;background:rgba(6,16,44,.82);border:1px solid rgba(0,229,255,.2);border-radius:13px;padding:12px}
+.footer{color:#6f8ec9;text-align:center;font-size:11px;padding:24px 0 4px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0b2359;border:1px solid var(--cyan);color:#fff;padding:12px 18px;border-radius:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 12px 32px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,5,18,.84);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;z-index:40}
+.modal-backdrop.show{display:grid}
+.modal{width:min(460px,100%);background:linear-gradient(160deg,#081945,#0d1238);border:1.5px solid var(--cyan);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 28px rgba(0,229,255,.25)}
+.modal h2{margin:0 0 8px}.modal p{color:#cfe0ff;font-size:13px;white-space:pre-line}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+/* Playable HTML5 Canvas Mini-Game & Live Validation Modal */
+.game-modal{width:min(540px,100%);padding:18px}
+.game-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(4,12,36,.85);border:1px solid rgba(0,229,255,.28);border-radius:13px;padding:9px 13px;margin:10px 0;font-size:12px;font-weight:800}
+.game-hud .badge{padding:3px 9px;border-radius:999px;font-size:10.5px;background:rgba(0,229,255,.15);color:var(--cyan);border:1px solid rgba(0,229,255,.35)}
+.game-hud .badge.verified{background:rgba(158,255,0,.15);color:var(--lime);border-color:rgba(158,255,0,.38)}
+.canvas-wrap{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1.5px solid rgba(0,229,255,.35);background:radial-gradient(circle at 50% 20%,#0e2b6b,#040a21);touch-action:none;user-select:none}
+.canvas-wrap canvas{display:block;width:100%;height:100%}
+.canvas-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:rgba(3,8,28,.78);backdrop-filter:blur(4px);gap:10px}
+.canvas-overlay.hidden{display:none}
+.touch-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.touch-controls button{padding:11px;border-radius:12px;background:rgba(12,30,78,.9);border:1px solid rgba(0,229,255,.32);color:#fff;font-weight:850}
+.touch-controls button:active{background:rgba(0,229,255,.28)}
+.telemetry-bar{margin-top:10px;padding:8px 11px;border-radius:11px;background:rgba(3,9,27,.85);border:1px solid rgba(0,229,255,.18);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#9bb6ea;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.mobile-menu{display:none}
+
+@media(max-width:980px){
+  .bento-arcade{grid-template-columns:1fr}
+  .play-hub-card{flex-direction:row;padding:14px 20px;justify-content:space-between}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .app{padding:0}
+  .shell{display:block;border-radius:0;border:0;min-height:100vh;background:transparent;backdrop-filter:none;box-shadow:none}
+  .sidebar{display:none}
+  .main{padding:14px 14px 88px}
+  .search{display:none}
+  .online{display:none}
+  .bento-games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ref-game-card{padding:10px;gap:8px;border-radius:16px}
+  .ref-game-art,.ref-game-art svg{width:54px;height:54px}
+  .ref-game-meta h3{font-size:13px}
+  .ref-game-meta p{font-size:10px;margin-bottom:6px}
+  .hot-pill{padding:4px 11px;font-size:10px}
+  .quick-cards-3{gap:9px}
+  .qcard{padding:12px 10px;min-height:126px;border-radius:16px}
+  .qcard-icon,.qcard-icon svg{width:50px;height:48px}
+  .qcard-bottom strong{font-size:12.5px}
+  .qcard-bottom span{font-size:10px}
+  .banner-copy{max-width:64%}
+  .banner-mascot{width:128px;height:115px}
+  .task-list,.game-grid{grid-template-columns:1fr}
+  .mobile-menu{
+    position:fixed;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    bottom:0;left:0;right:0;
+    background:rgba(4,11,34,.95);
+    border-top:1px solid rgba(0,229,255,.28);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    z-index:20;
+    backdrop-filter:blur(14px);
+  }
+  .mobile-menu button{background:none;border:0;color:#82a2de;font-size:10px;display:grid;gap:4px;justify-items:center}
+  .mobile-menu button .m-ico svg{width:19px;height:19px}
+  .mobile-menu button.active{color:var(--cyan);filter:drop-shadow(0 0 8px rgba(0,229,255,.6))}
+  .table-wrap{overflow:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Cosmic Background & Bottom Crystalline Facets -->
+<div class="cosmic-bg" aria-hidden="true">
+  <div class="cosmic-streak-top"></div>
+  <div class="cosmic-streak-bottom"></div>
+  <svg class="cosmic-crystals" viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="crystBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#1648c7" stop-opacity="0.85"/>
+      </linearGradient>
+      <linearGradient id="crystViolet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#d42bff" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#2b126e" stop-opacity="0.85"/>
+      </linearGradient>
+    </defs>
+    <polygon points="0,110 0,68 42,46 84,74 128,54 176,110" fill="url(#crystBlue)"/>
+    <polygon points="42,46 84,74 52,110 0,110" fill="#00e5ff" fill-opacity="0.22"/>
+    <polygon points="1260,110 1308,58 1352,76 1396,42 1440,66 1440,110" fill="url(#crystViolet)"/>
+    <polygon points="1396,42 1440,66 1440,110 1365,110" fill="#00e5ff" fill-opacity="0.25"/>
+  </svg>
+</div>
+
+<!-- Shared SVG Gradients -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <linearGradient id="tfRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="52%" stop-color="#00a8ff"/>
+      <stop offset="100%" stop-color="#c82bff"/>
+    </linearGradient>
+    <linearGradient id="tfRibbonTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4df7ff"/>
+      <stop offset="100%" stop-color="#00b7ff"/>
+    </linearGradient>
+    <linearGradient id="tfRibbonBot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2484ff"/>
+      <stop offset="100%" stop-color="#d42bff"/>
+    </linearGradient>
+    <linearGradient id="gold3d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff078"/>
+      <stop offset="50%" stop-color="#ffb800"/>
+      <stop offset="100%" stop-color="#d96b00"/>
+    </linearGradient>
+    <linearGradient id="ghostBody" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#cde6ff"/>
+      <stop offset="100%" stop-color="#6fa8ff"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+<div class="shell">
+  <!-- Left Navigation Sidebar -->
+  <aside class="sidebar">
+    <div class="tf-logo-lockup" style="padding:4px 4px">
+      <svg class="tf-ribbon-icon" viewBox="0 0 64 52" fill="none">
+        <!-- Stacked 3D Ribbon Waves matching Reference Image -->
+        <path d="M12 8C24 6 42 8 52 13C56 15 55 20 49 20C38 20 22 17 11 16C6 15.5 6 8.8 12 8Z" fill="url(#tfRibbonTop)"/>
+        <path d="M16 18C28 17 44 19 54 24C58 26 57 31 50 31C39 31 24 28 14 26C9 25 10 18.5 16 18Z" fill="url(#tfRibbonGrad)"/>
+        <path d="M21 28C32 28 46 30 55 35C59 37 57 43 50 43C39 43 27 39 19 36C14 34 15 28 21 28Z" fill="url(#tfRibbonBot)"/>
+      </svg>
+      <div class="tf-logo-divider"></div>
+      <div class="tf-wordmark-wrap">
+        <div class="tf-wordmark"><span class="tron">TRON</span><span class="flow">FLOW</span></div>
+        <div class="tf-tagline">PLAY <span class="dot-cyan">•</span> EARN <span class="dot-lime">•</span> GROW</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-label">MAIN MENU</div>
+      <nav class="nav" id="sideNav">
+        <button class="active" data-page="home">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/><path d="M9.5 20.5v-6h5v6"/></svg></span>
+          Home
+        </button>
+        <button data-page="earn">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11.5 14 10.5 22 20 10 12.5 10 13 2"/></svg></span>
+          Earn &amp; Tasks
+        </button>
+        <button data-page="games">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="4.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
+          Play Hub
+        </button>
+        <button data-page="draws">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.1 5.9 5.9 2.1-5.9 2.1-2.1 5.9-2.1-5.9-5.9-2.1 5.9-2.1L12 2.5z"/></svg></span>
+          Lucky Events
+        </button>
+        <button data-page="wallet">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 9.5h18"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor"/></svg></span>
+          Wallet
+        </button>
+        <button data-page="history">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15.2 13.8"/></svg></span>
+          History
+        </button>
+      </nav>
+    </div>
+
+    <div>
+      <div class="nav-label">COMMUNITY</div>
+      <nav class="nav">
+        <button data-page="leaderboard">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5L2.5 7.5l5.2 4 4.3-6 4.3 6 5.2-4-1.5 10H4z"/><path d="M4 20h16"/></svg></span>
+          Leaderboard
+        </button>
+        <button data-page="airdrops">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 16 0"/><path d="M4 10l8 5 8-5"/><rect x="9" y="15" width="6" height="5" rx="1.2"/></svg></span>
+          Airdrops &amp; NFTs
+        </button>
+        <button data-page="profile">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
+          Profile &amp; Rules
+        </button>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <strong>Daily Reward Ready</strong>
+      <p>Claim +10 demo coins every session to test rewards.</p>
+      <button class="btn lime small" style="width:100%" onclick="claimDaily()">Claim +10 Coins</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main">
+    <!-- Top Bar with Reference Logo Lockup + Live Balance -->
+    <header class="topbar">
+      <div class="top-left">
+        <div class="tf-logo-lockup" onclick="showPage('home')" style="cursor:pointer">
+          <svg class="tf-ribbon-icon" viewBox="0 0 64 52" fill="none">
+            <path d="M12 8C24 6 42 8 52 13C56 15 55 20 49 20C38 20 22 17 11 16C6 15.5 6 8.8 12 8Z" fill="url(#tfRibbonTop)"/>
+            <path d="M16 18C28 17 44 19 54 24C58 26 57 31 50 31C39 31 24 28 14 26C9 25 10 18.5 16 18Z" fill="url(#tfRibbonGrad)"/>
+            <path d="M21 28C32 28 46 30 55 35C59 37 57 43 50 43C39 43 27 39 19 36C14 34 15 28 21 28Z" fill="url(#tfRibbonBot)"/>
+          </svg>
+          <div class="tf-logo-divider"></div>
+          <div class="tf-wordmark-wrap">
+            <div class="tf-wordmark"><span class="tron">TRON</span><span class="flow">FLOW</span></div>
+            <div class="tf-tagline">PLAY <span class="dot-cyan">•</span> EARN <span class="dot-lime">•</span> GROW</div>
+          </div>
+        </div>
+
+        <div class="search">
+          <span class="search-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          </span>
+          <input id="globalSearch" placeholder="Search games & tasks..." aria-label="Search games and tasks">
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="online"><span class="online-dot"></span>LIVE DEMO</span>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" fill="url(#gold3d)" stroke="#fff3a1" stroke-width="1.5"/>
+            <path d="M9.5 8.8h5M12 8.8v6.8" stroke="#632900" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <b id="topCoins">0</b>
+        </span>
+        <button class="btn small" onclick="showPage('wallet')">Wallet</button>
+        <div class="avatar" id="avatar" onclick="showPage('profile')" style="cursor:pointer" title="Profile">G</div>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         HOME VIEW (Matches Reference Image Layout & Theme)
+         ===================================================== -->
+    <section class="page active" id="page-home">
+
+      <!-- 1. Glowing Cyan-to-Magenta Feature Banner Carousel -->
+      <div class="ref-hero-banner">
+        <div class="banner-copy">
+          <h1 id="bannerTitle">Banner Title Here</h1>
+          <p id="bannerDesc">Short description goes here about the main feature.</p>
+        </div>
+
+        <!-- 3D Glossy Neon Ghost Mascot Character -->
+        <div class="banner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 180 155" fill="none">
+            <!-- Soft Aura Glow -->
+            <ellipse cx="95" cy="84" rx="64" ry="56" fill="#00e5ff" fill-opacity="0.18"/>
+            <!-- Stubby Ghost Arms -->
+            <path d="M40 84C24 82 22 97 38 102" fill="url(#ghostBody)"/>
+            <path d="M142 74C160 66 166 84 148 92" fill="url(#ghostBody)"/>
+            <!-- Round 3D Ghost Body -->
+            <path d="M92 26C56 26 34 52 34 86C34 118 58 138 92 138C126 138 150 116 150 84C150 50 126 26 92 26Z" fill="url(#ghostBody)"/>
+            <!-- Specular Highlight on Forehead -->
+            <ellipse cx="74" cy="48" rx="18" ry="9" transform="rotate(-18 74 48)" fill="#ffffff" fill-opacity="0.72"/>
+            <!-- Royal Magenta-Gold Crown -->
+            <g transform="translate(86,8) rotate(12)">
+              <path d="M4 22L0 6L11 13L18 2L25 13L36 6L32 22H4Z" fill="#d42bff" stroke="#ffb800" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="4" y="20" width="28" height="5" rx="2" fill="#ffb800"/>
+              <circle cx="18" cy="14" r="2.2" fill="#00f0ff"/>
+            </g>
+            <!-- Glowing Magenta Eyes -->
+            <ellipse cx="74" cy="70" rx="7" ry="10" transform="rotate(-10 74 70)" fill="#ff1cf7"/>
+            <ellipse cx="104" cy="67" rx="7" ry="10" transform="rotate(8 104 67)" fill="#ff1cf7"/>
+            <circle cx="72" cy="66" r="2.2" fill="#ffffff"/>
+            <circle cx="102" cy="63" r="2.2" fill="#ffffff"/>
+            <!-- Angry Brow Ridge -->
+            <path d="M63 58L82 65M114 55L96 63" stroke="#5382cc" stroke-width="3" stroke-linecap="round"/>
+            <!-- Wide Grinning Mouth & Sharp Cyan-Tinted Teeth -->
+            <path d="M62 88C74 82 104 80 118 86C122 108 106 124 88 124C70 124 58 108 62 88Z" fill="#081236"/>
+            <polygon points="68,86 73,96 78,85" fill="#9ef8ff"/>
+            <polygon points="82,84 87,95 92,83" fill="#9ef8ff"/>
+            <polygon points="96,83 101,94 106,84" fill="#9ef8ff"/>
+            <polygon points="108,85 112,95 116,86" fill="#9ef8ff"/>
+            <!-- Glossy Cobalt-Blue Tongue -->
+            <path d="M84 108C92 104 106 112 104 128C102 140 86 142 80 132C76 124 78 112 84 108Z" fill="#1b5cff"/>
+            <path d="M87 112C92 114 95 122 93 130" stroke="#6eb6ff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- 3 Interactive Carousel Pagination Dots -->
+        <div class="banner-dots" role="tablist" aria-label="Featured slides">
+          <button class="banner-dot active" onclick="setBanner(0)" aria-label="Slide 1"></button>
+          <button class="banner-dot" onclick="setBanner(1)" aria-label="Slide 2"></button>
+          <button class="banner-dot" onclick="setBanner(2)" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <!-- 2. "Play Games" Section Header -->
+      <div class="play-section-head">
+        <svg viewBox="0 0 28 22" fill="none">
+          <rect x="2" y="3" width="24" height="15" rx="7" fill="#ffffff"/>
+          <path d="M8.5 8v5M6 10.5h5" stroke="#040c29" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="18.5" cy="9" r="1.4" fill="#040c29"/>
+          <circle cx="21" cy="12" r="1.4" fill="#040c29"/>
+        </svg>
+        <h2>Play Games</h2>
+        <div class="play-section-line"></div>
+      </div>
+
+      <!-- 3. Bento Arcade Grid (6 Color-Themed HOT Cards + Tall Glowing Play Hub Card) -->
+      <div class="bento-arcade">
+        <div class="bento-games-grid" id="bentoGameCards"></div>
+
+        <button class="play-hub-card" onclick="showPage('games')">
+          <div class="play-hub-icon">
+            <svg viewBox="0 0 68 50" fill="none">
+              <rect x="6" y="8" width="56" height="34" rx="16" fill="rgba(0,229,255,0.22)" stroke="#00f0ff" stroke-width="2.8"/>
+              <path d="M21 19v12M15 25h12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="21" r="2.6" fill="#00f0ff"/>
+              <circle cx="50" cy="28" r="2.6" fill="#00f0ff"/>
+            </svg>
+          </div>
+          <div class="play-hub-title">Play Hub</div>
+          <div class="play-hub-chevrons">
+            <svg viewBox="0 0 54 24" fill="none">
+              <path d="M6 4L15 12L6 20" stroke="#00f0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+              <path d="M20 4L29 12L20 20" stroke="#00f0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+              <path d="M34 4L43 12L34 20" stroke="#6efaff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <!-- 4. Bottom 3 Vivid Gradient Action Cards (Leaderboard / Daily Reward / How to Play) -->
+      <div class="quick-cards-3">
+        <!-- Card 1: Leaderboard -->
+        <button class="qcard qcard-leaderboard" onclick="showPage('leaderboard')">
+          <div class="qcard-icon">
+            <svg viewBox="0 0 70 64" fill="none">
+              <!-- Ribbons -->
+              <path d="M26 42L20 60L30 54L35 61L35 42" fill="#e61c3a"/>
+              <path d="M44 42L50 60L40 54L35 61L35 42" fill="#ff3b5c"/>
+              <!-- Golden Laurel Wings -->
+              <path d="M16 36C8 31 6 20 12 13C12 20 15 25 20 28" stroke="#ffe45e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M54 36C62 31 64 20 58 13C58 20 55 25 50 28" stroke="#ffe45e" stroke-width="3" stroke-linecap="round"/>
+              <!-- Gold Medal Disc -->
+              <circle cx="35" cy="26" r="18" fill="url(#gold3d)" stroke="#fff29c" stroke-width="2"/>
+              <circle cx="35" cy="26" r="13.5" fill="#ff5500" fill-opacity="0.35"/>
+              <!-- Center Star -->
+              <polygon points="35,14 38.6,21.5 46.8,22.6 40.8,28.3 42.3,36.4 35,32.5 27.7,36.4 29.2,28.3 23.2,22.6 31.4,21.5" fill="#fff59e" stroke="#d46200" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="qcard-bottom">
+            <div>
+              <strong>Leaderboard</strong>
+              <span>Top players</span>
+            </div>
+            <span class="qcard-arrow">›</span>
+          </div>
+        </button>
+
+        <!-- Card 2: Daily Reward -->
+        <button class="qcard qcard-daily" onclick="claimDaily()">
+          <div class="qcard-icon">
+            <svg viewBox="0 0 70 64" fill="none">
+              <!-- Gift Box Base -->
+              <rect x="16" y="26" width="38" height="30" rx="5" fill="#c79dff" stroke="#ffffff" stroke-width="1.5"/>
+              <rect x="16" y="26" width="19" height="30" rx="5" fill="#a875ff" fill-opacity="0.55"/>
+              <!-- Gift Box Lid -->
+              <rect x="13" y="19" width="44" height="9" rx="3.5" fill="#e2c7ff" stroke="#ffffff" stroke-width="1.5"/>
+              <!-- Cyan Glowing Ribbon -->
+              <rect x="31" y="19" width="8" height="37" fill="#00e5ff"/>
+              <rect x="16" y="37" width="38" height="6" fill="#00e5ff"/>
+              <!-- Ribbon Bow -->
+              <path d="M35 19C26 9 18 13 22 19H35Z" fill="#38f2ff" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M35 19C44 9 52 13 48 19H35Z" fill="#00b7ff" stroke="#ffffff" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="qcard-bottom">
+            <div>
+              <strong id="dailyCardTitle">Daily Reward</strong>
+              <span id="dailyCardSub">Claim reward</span>
+            </div>
+            <span class="qcard-arrow">›</span>
+          </div>
+        </button>
+
+        <!-- Card 3: How to Play -->
+        <button class="qcard qcard-howto" onclick="showHowToPlay()">
+          <div class="qcard-icon">
+            <svg viewBox="0 0 74 64" fill="none">
+              <!-- Back Purple Speech Bubble -->
+              <g transform="translate(32,12) rotate(8)">
+                <rect x="0" y="0" width="32" height="28" rx="8" fill="#a855f7" stroke="#f0d9ff" stroke-width="1.6"/>
+                <polygon points="10,28 6,36 18,28" fill="#a855f7"/>
+                <text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">?</text>
+              </g>
+              <!-- Front Gold Speech Bubble -->
+              <g transform="translate(10,16) rotate(-8)">
+                <rect x="0" y="0" width="34" height="30" rx="8" fill="url(#gold3d)" stroke="#fff4a8" stroke-width="1.6"/>
+                <polygon points="12,30 8,38 20,30" fill="#e68a00"/>
+                <text x="17" y="22" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">?</text>
+              </g>
+            </svg>
+          </div>
+          <div class="qcard-bottom">
+            <div>
+              <strong>How to Play</strong>
+              <span>Learn rules</span>
+            </div>
+            <span class="qcard-arrow">›</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- 5. Live Dashboard Metrics & Featured Tasks -->
+      <div class="section-head"><h2>Your Rewards Dashboard</h2><a href="#" onclick="showPage('history');return false">Activity log →</a></div>
+      <div class="stats">
+        <div class="stat c-lime">
+          <span class="symbol"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#9eff00" stroke-width="1.9"/><path d="M9.5 9h5M12 9v6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <div class="label">YOUR POINTS</div>
+          <div class="value" id="statCoins">0</div>
+        </div>
+        <div class="stat c-violet">
+          <span class="symbol"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="#d37dff" stroke-width="1.9"/><path d="M8 12.2l2.8 2.8L16.2 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div class="label">TASKS DONE</div>
+          <div class="value" id="statTasks">0</div>
+        </div>
+        <div class="stat c-blue">
+          <span class="symbol"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6.5" width="19" height="11" rx="4.5" stroke="#00e5ff" stroke-width="1.9"/><path d="M7.5 10v4M5.5 12h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div class="label">GAMES PLAYED</div>
+          <div class="value" id="statGames">0</div>
+        </div>
+        <div class="stat c-gold">
+          <span class="symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.2 6.1 6.1 2.2-6.1 2.2-2.2 6.1-2.2-6.1-6.1-2.2 6.1-2.2L12 2.5z" stroke="#ffb800" stroke-width="1.9"/></svg></span>
+          <div class="label">ACTIVE EVENTS</div>
+          <div class="value">4</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Featured Earn Tasks</h2><a href="#" onclick="showPage('earn');return false">See all tasks →</a></div>
+      <div class="task-list" id="homeTasks"></div>
+      <div class="footer">TRON FLOW • PLAY • EARN • GROW — Interactive Interface Preview</div>
+    </section>
+
+    <!-- EARN & TASKS PAGE -->
+    <section class="page" id="page-earn">
+      <h1 class="page-title">Earn &amp; Tasks</h1><p class="page-desc">Complete eligible activities and collect demo reward points.</p>
+      <div class="toolbar"><input id="taskSearch" placeholder="Search tasks..."><select id="taskCategory"><option value="all">All categories</option><option>Daily</option><option>Quiz</option><option>Video</option><option>Community</option></select></div>
+      <div class="task-list" id="allTasks"></div>
+    </section>
+
+    <!-- PLAY HUB / ALL GAMES PAGE -->
+    <section class="page" id="page-games">
+      <h1 class="page-title">Play Hub Arcade</h1><p class="page-desc">Launch any featured TRON FLOW mini-game to earn session points.</p>
+      <div class="toolbar"><input id="gameSearch" placeholder="Search games..."><select id="gameCategory"><option value="all">All genres</option><option>Arcade</option><option>Puzzle</option><option>Spin &amp; Luck</option><option>Board</option></select></div>
+      <div class="bento-games-grid" id="allGamesGrid"></div>
+    </section>
+
+    <!-- LUCKY EVENTS PAGE -->
+    <section class="page" id="page-draws">
+      <h1 class="page-title">Lucky Events &amp; Challenges</h1><p class="page-desc">Free-entry community challenges and reward events.</p>
+      <div class="card" style="margin-bottom:12px"><div class="eyebrow" style="color:var(--lime);font-size:11px;font-weight:900">HOURLY CHALLENGE</div><h2 style="margin:6px 0">Quick Quiz Challenge</h2><p style="color:var(--muted)">Answer a short set of Web3 questions and collect demo participation points.</p><button class="btn" onclick="completeTask(1)">Start Quick Quiz (+15 Coins)</button></div>
+      <div class="card"><div class="eyebrow" style="color:var(--gold);font-size:11px;font-weight:900">FREE ENTRY EVENT</div><h2 style="margin:6px 0">Community Prize Draw</h2><p style="color:var(--muted)">Event rules, eligibility, prize funding and auditable winner selection are published prior to live activation.</p><button class="btn ghost" onclick="toast('Free entry preview registered for this session.')">Enter Preview Draw</button></div>
+    </section>
+
+    <!-- WALLET PAGE -->
+    <section class="page" id="page-wallet">
+      <h1 class="page-title">Wallet</h1><p class="page-desc">Manage your TRON FLOW demo points and preview network addresses.</p>
+      <div class="balance-box"><small style="color:#cfe2ff;font-weight:700">YOUR DEMO POINTS BALANCE</small><div class="amount"><span id="walletCoins">0</span> Coins</div><small style="color:#b9ceff">Promotional demo points • Interface preview</small></div>
+      <div class="grid2">
+        <div class="card"><h2 style="margin-top:0">Deposit Network</h2><p style="color:var(--muted);font-size:12px">Select your preferred blockchain network to preview deposit instructions.</p><div class="field"><label>Asset</label><select id="depositAsset"><option>TRX — TRON</option><option>USDT — TRC20</option><option>TON — TON Network</option></select></div><button class="btn" onclick="toast('Demo mode: connect a verified deposit gateway before accepting live funds.')">Show deposit info</button></div>
+        <div class="card"><h2 style="margin-top:0">Withdrawal Preview</h2><p style="color:var(--muted);font-size:12px">Enter an external wallet address to preview payout validation.</p><div class="field"><label>Network</label><select id="withdrawNetwork"><option>TRON (TRX / TRC20)</option><option>TON Network</option></select></div><div class="field"><label>External wallet address</label><input id="withdrawAddress" placeholder="Paste your wallet address"></div><button class="btn ghost" onclick="copyAddress()">Copy address</button> <button class="btn" onclick="previewWithdrawal()">Review</button></div>
+      </div>
+      <div class="notice" style="margin-top:14px">Never share your seed phrase or private key. Always verify the network before making any transfer.</div>
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section class="page" id="page-history">
+      <h1 class="page-title">Activity History</h1><p class="page-desc">Rewards and game sessions recorded in this browser session.</p>
+      <div class="card table-wrap"><table class="table"><thead><tr><th>Activity</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="empty">No activity yet. Claim your Daily Reward or play a game!</td></tr></tbody></table></div>
+    </section>
+
+    <!-- AIRDROPS & NFTS PAGE -->
+    <section class="page" id="page-airdrops">
+      <h1 class="page-title">Airdrops &amp; NFT Centre</h1><p class="page-desc">Verified ecosystem campaigns and digital collectibles.</p>
+      <div class="grid2">
+        <div class="card"><h2 style="margin-top:0">Airdrop Campaigns</h2><p style="color:var(--muted)">Discover official TRON FLOW partner campaigns and eligibility milestones.</p><button class="btn ghost" onclick="toast('Partner campaigns sync automatically when connected.')">Browse campaigns</button></div>
+        <div class="card"><h2 style="margin-top:0">NFT Collections</h2><p style="color:var(--muted)">View network badges, season passes, and verified marketplace links.</p><button class="btn ghost" onclick="toast('NFT gallery ready for wallet connection.')">Explore NFTs</button></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD PAGE -->
+    <section class="page" id="page-leaderboard">
+      <h1 class="page-title">Leaderboard</h1><p class="page-desc">Top community players ranked by seasonal TRON FLOW points.</p>
+      <div class="card table-wrap">
+        <table class="table">
+          <thead><tr><th>Rank</th><th>Player</th><th>Games Played</th><th>Points</th></tr></thead>
+          <tbody id="leaderboardRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFILE & RULES PAGE -->
+    <section class="page" id="page-profile">
+      <h1 class="page-title">Profile &amp; Rules</h1><p class="page-desc">Customize your local preview profile and connect your Telegram account.</p>
+      <div class="card" style="max-width:600px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="avatar" style="width:54px;height:54px;font-size:21px" id="profileAvatar">G</div>
+          <div><h2 style="margin:0" id="profileName">Guest Player</h2><p style="margin:3px 0;color:var(--muted)" id="profileUsername">@tronflow_player</p></div>
+        </div>
+        <div class="field"><label>Display name</label><input id="displayName" placeholder="Enter display name"></div>
+        <button class="btn" onclick="saveProfile()">Save profile</button>
+        <hr style="border:0;border-top:1px solid rgba(0,229,255,.18);margin:18px 0">
+        <h3 style="margin:0 0 6px">How to Play &amp; Earn</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px">1. Claim your Daily Reward every day.<br>2. Launch any HOT mini-game from the Play Hub to collect session points.<br>3. Complete daily tasks and climb the Leaderboard.</p>
+        <a class="btn lime" href="https://t.me/TronFlowsBot" target="_blank" rel="noopener">Open @TronFlowsBot</a>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-menu" id="mobileNav">
+  <button class="active" data-page="home">
+    <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/></svg></span>
+    Home
+  </button>
+  <button data-page="earn">
+    <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 4 14 11.5 14 10.5 22 20 10 12.5 10 13 2"/></svg></span>
+    Earn
+  </button>
+  <button data-page="games">
+    <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6.5" width="19" height="11" rx="4.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
+    Play Hub
+  </button>
+  <button data-page="wallet">
+    <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 9.5h18"/></svg></span>
+    Wallet
+  </button>
+  <button data-page="profile">
+    <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
+    Profile
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="modalTitle">Notice</h2><p id="modalText"></p><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Close</button></div></div></div>
+
+<!-- Playable HTML5 Canvas Mini-Game & Live Backend Score Validation Modal -->
+<div class="modal-backdrop" id="gameModal">
+  <div class="modal game-modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h2 id="gmTitle" style="margin:0;font-size:18px">Coin Rush — Live Validated</h2>
+      <span class="badge verified" id="gmModeBadge" style="font-size:10.5px;padding:3px 9px;border-radius:99px;background:rgba(158,255,0,.15);color:var(--lime);border:1px solid rgba(158,255,0,.38);font-weight:800">HMAC SESSION READY</span>
+    </div>
+    <div class="game-hud">
+      <span>Score: <b id="gmScore" style="color:var(--lime)">0</b></span>
+      <span>Events: <b id="gmEvents" style="color:var(--cyan)">0</b></span>
+      <span>Time: <b id="gmTime" style="color:#fff">15.0s</b></span>
+      <span class="badge" id="gmSessionTag">Session: —</span>
+    </div>
+    <div class="canvas-wrap" id="gmCanvasWrap">
+      <canvas id="coinRushCanvas"></canvas>
+      <div class="canvas-overlay" id="gmOverlay">
+        <strong id="gmOverlayTitle" style="font-size:18px;color:#fff">Ready to Launch</strong>
+        <p id="gmOverlayDesc" style="margin:0;font-size:12.5px;color:#cfe2ff;max-width:340px">Move left/right (Arrow keys, A/D, or drag/tap) to catch falling TRON coins and dodge red bombs. Every pickup logs a timestamped event for server verification.</p>
+        <button class="btn lime" id="gmStartBtn" onclick="startValidatedSession()">Start Signed Session</button>
+      </div>
+    </div>
+    <div class="touch-controls">
+      <button type="button" onpointerdown="gmInput.left=true" onpointerup="gmInput.left=false" onpointerleave="gmInput.left=false">◀ Move Left</button>
+      <button type="button" onpointerdown="gmInput.right=true" onpointerup="gmInput.right=false" onpointerleave="gmInput.right=false">Move Right ▶</button>
+    </div>
+    <div class="telemetry-bar">
+      <span id="gmTelemetryStatus">Endpoint: Local HMAC-SHA256 Verifier (Set API_BASE for live server)</span>
+      <span id="gmSeedTag">Seed: —</span>
+    </div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn ghost small" onclick="closeGameModal()">Close Arcade</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Configure your production backend URL here (leave empty to use the built-in HMAC-SHA256 verification engine)
+const API_BASE = window.TRONFLOW_API_BASE || '';
+
+// Built-in local server-side verification simulator matching the Node.js /api/game/start & /api/game/finish contract
+const LocalVerificationServer = (() => {
+  const sessions = new Map();
+  const encoder = new TextEncoder();
+
+  async function hmacHex(secret, message) {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
+    const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(message));
+    return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function randomHex(bytes = 12) {
+    const arr = new Uint8Array(bytes);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  return {
+    async start(gameId, initData) {
+      const sessionId = 'sess_' + randomHex(6);
+      const seed = randomHex(12);
+      const startedAt = Date.now();
+      const signature = await hmacHex('tronflow_server_secret_v1', `${sessionId}:${seed}:${startedAt}:${initData || 'guest'}`);
+      sessions.set(sessionId, { gameId, seed, startedAt, signature, used: false });
+      return { sessionId, seed, signature, mode: 'local-hmac' };
+    },
+    async finish({ sessionId, events = [], signature }) {
+      const session = sessions.get(sessionId);
+      if (!session || session.used || session.signature !== signature) {
+        return { ok: false, error: 'Invalid or already claimed session token' };
+      }
+      session.used = true;
+
+      const now = Date.now();
+      const elapsedSec = (now - session.startedAt) / 1000;
+      if (elapsedSec < 4) {
+        return { ok: false, error: 'Session duration below minimum threshold' };
+      }
+
+      let verifiedScore = 0;
+      let lastTs = session.startedAt;
+      for (const ev of events) {
+        if (typeof ev.t !== 'number' || ev.t < lastTs || ev.t > now + 250) {
+          return { ok: false, error: 'Tampered event timeline rejected' };
+        }
+        if (ev.type === 'COIN_COLLECTED') verifiedScore += 1;
+        lastTs = ev.t;
+      }
+
+      const maxAllowed = Math.ceil(elapsedSec * 6);
+      if (verifiedScore > maxAllowed) {
+        return { ok: false, error: 'Score rate limit exceeded' };
+      }
+
+      const rewardCoins = Math.max(5, Math.min(60, verifiedScore * 2));
+      return {
+        ok: true,
+        verifiedScore,
+        rewardCoins,
+        elapsedSec: elapsedSec.toFixed(1)
+      };
+    }
+  };
+})();
+
+const bannerSlides = [
+  { title: "Banner Title Here", desc: "Short description goes here about the main feature." },
+  { title: "Play • Earn • Grow", desc: "Launch HOT arcade mini-games and boost your seasonal TRON FLOW rank." },
+  { title: "Daily Reward Streaks", desc: "Check in daily and complete featured tasks for bonus demo coins." }
+];
+let currentBanner = 0;
+
+function setBanner(idx){
+  currentBanner = idx;
+  document.getElementById('bannerTitle').textContent = bannerSlides[idx].title;
+  document.getElementById('bannerDesc').textContent = bannerSlides[idx].desc;
+  document.querySelectorAll('.banner-dot').forEach((d,i)=>d.classList.toggle('active', i===idx));
+}
+setInterval(()=>setBanner((currentBanner+1)%bannerSlides.length), 5500);
+
+/* 6 Reference-Matched Game Cards with Custom 3D Glossy Vector Art */
+const bentoGames = [
+  {
+    name:"Rocket Crash",
+    desc:"Launch & multiply rewards",
+    cat:"Arcade",
+    theme:"theme-blue",
+    reward:12,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Exhaust Cloud -->
+      <circle cx="20" cy="64" r="10" fill="#8bb8ff" fill-opacity="0.75"/>
+      <circle cx="30" cy="68" r="8" fill="#cde3ff" fill-opacity="0.85"/>
+      <circle cx="15" cy="54" r="7" fill="#6b9eff" fill-opacity="0.7"/>
+      <!-- Flame -->
+      <path d="M26 58C18 62 16 70 24 68C30 66 34 60 32 54Z" fill="#ff9e00"/>
+      <path d="M28 56C23 59 22 64 27 62C31 61 33 57 31 53Z" fill="#fff066"/>
+      <!-- Fins -->
+      <path d="M32 42L18 46L26 56Z" fill="#8cf519"/>
+      <path d="M44 54L40 68L30 60Z" fill="#68cc00"/>
+      <!-- Rocket Hull -->
+      <path d="M68 16C50 18 34 30 26 48L38 60C56 52 68 36 68 16Z" fill="#ffffff"/>
+      <path d="M68 16C60 17 52 20 46 25L61 40C66 34 68 25 68 16Z" fill="#9eff00"/>
+      <!-- Blue Porthole -->
+      <circle cx="48" cy="38" r="8" fill="#00a8ff" stroke="#d9f4ff" stroke-width="2.5"/>
+      <circle cx="46" cy="36" r="2.5" fill="#ffffff"/>
+    </svg>`
+  },
+  {
+    name:"Bomb Blast",
+    desc:"Dodge & defuse for coins",
+    cat:"Arcade",
+    theme:"theme-purple",
+    reward:15,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Fuse & Sparks -->
+      <path d="M46 22C48 12 38 8 30 12" stroke="#ffb800" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="28" cy="12" r="4" fill="#fff066"/>
+      <path d="M22 8L18 5M26 5L25 1M21 14L16 15" stroke="#ff9e00" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bomb Cap -->
+      <rect x="40" y="19" width="12" height="7" rx="2" transform="rotate(14 46 22)" fill="#7d4cff"/>
+      <!-- Main Glossy Bomb Sphere -->
+      <circle cx="44" cy="46" r="22" fill="#2c1659"/>
+      <circle cx="44" cy="46" r="22" fill="url(#gold3d)" fill-opacity="0.32"/>
+      <ellipse cx="35" cy="33" rx="8" ry="5" transform="rotate(-25 35 33)" fill="#ffb84d" fill-opacity="0.65"/>
+      <!-- Cartoon Skull Emblem -->
+      <circle cx="47" cy="46" r="10" fill="#e6f0ff"/>
+      <rect x="42" y="53" width="10" height="5" rx="2" fill="#e6f0ff"/>
+      <circle cx="44" cy="46" r="2.4" fill="#2c1659"/>
+      <circle cx="51" cy="46" r="2.4" fill="#2c1659"/>
+      <!-- Mini Bomb -->
+      <circle cx="20" cy="60" r="9" fill="#1e0f42" stroke="#9d4cff" stroke-width="1.5"/>
+      <path d="M18 51C16 47 12 47 10 49" stroke="#ffb800" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name:"Lucky Spin",
+    desc:"Spin the wheel of fortune",
+    cat:"Spin & Luck",
+    theme:"theme-green",
+    reward:18,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Outer Gold Rim -->
+      <circle cx="42" cy="44" r="27" fill="url(#gold3d)" stroke="#fff49c" stroke-width="2"/>
+      <!-- Colored Segments -->
+      <path d="M42 44L42 21A23 23 0 0 1 63 35Z" fill="#ff3b6b"/>
+      <path d="M42 44L63 35A23 23 0 0 1 56 62Z" fill="#9eff00"/>
+      <path d="M42 44L56 62A23 23 0 0 1 28 62Z" fill="#00d8ff"/>
+      <path d="M42 44L28 62A23 23 0 0 1 21 35Z" fill="#a944ff"/>
+      <path d="M42 44L21 35A23 23 0 0 1 42 21Z" fill="#ff9e00"/>
+      <!-- Center Hub -->
+      <circle cx="42" cy="44" r="7" fill="#ffffff" stroke="#ffb800" stroke-width="2.5"/>
+      <!-- Top Pointer -->
+      <polygon points="42,27 36,14 48,14" fill="#ff2a55" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>`
+  },
+  {
+    name:"Dice & Board",
+    desc:"Roll dice & advance tiles",
+    cat:"Board",
+    theme:"theme-orange",
+    reward:14,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Blue Pawn -->
+      <path d="M22 44C22 36 32 36 32 44L34 52H20L22 44Z" fill="#00a8ff"/>
+      <circle cx="27" cy="31" r="6.5" fill="#38d9ff"/>
+      <!-- Gold Pawn -->
+      <path d="M46 38C46 30 56 30 56 38L58 46H44L46 38Z" fill="#ff9500"/>
+      <circle cx="51" cy="25" r="6.5" fill="#ffd43b"/>
+      <!-- 3D White Dice -->
+      <g transform="translate(22,36) rotate(-12)">
+        <rect x="0" y="0" width="32" height="32" rx="7" fill="#ffffff" stroke="#d0e0ff" stroke-width="1.5"/>
+        <circle cx="9" cy="9" r="2.6" fill="#ff3b5c"/>
+        <circle cx="23" cy="9" r="2.6" fill="#1668ff"/>
+        <circle cx="16" cy="16" r="2.8" fill="#ff3b5c"/>
+        <circle cx="9" cy="23" r="2.6" fill="#1668ff"/>
+        <circle cx="23" cy="23" r="2.6" fill="#ff3b5c"/>
+      </g>
+    </svg>`
+  },
+  {
+    name:"Triple 777",
+    desc:"Match lucky 7s for jackpots",
+    cat:"Spin & Luck",
+    theme:"theme-indigo",
+    reward:20,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Crown on Top -->
+      <path d="M32 24L29 14L37 19L42 12L47 19L55 14L52 24H32Z" fill="url(#gold3d)" stroke="#fff3a1" stroke-width="1.2"/>
+      <!-- Machine Cabinet -->
+      <rect x="12" y="24" width="60" height="38" rx="9" fill="#2c3e99" stroke="#6ea8ff" stroke-width="2"/>
+      <!-- 3 Reels -->
+      <rect x="17" y="30" width="15" height="26" rx="4" fill="#d9f4ff"/>
+      <rect x="34.5" y="30" width="15" height="26" rx="4" fill="#e5ffd9"/>
+      <rect x="52" y="30" width="15" height="26" rx="4" fill="#f7d9ff"/>
+      <!-- 7 7 7 Digits -->
+      <text x="24.5" y="49" text-anchor="middle" fill="#0088ff" font-size="18" font-weight="950">7</text>
+      <text x="42" y="49" text-anchor="middle" fill="#46b800" font-size="18" font-weight="950">7</text>
+      <text x="59.5" y="49" text-anchor="middle" fill="#b81cff" font-size="18" font-weight="950">7</text>
+    </svg>`
+  },
+  {
+    name:"Crypto Flip",
+    desc:"Spin the blazing token",
+    cat:"Arcade",
+    theme:"theme-teal",
+    reward:16,
+    art:`<svg viewBox="0 0 84 84" fill="none">
+      <!-- Orbiting Cyan Arrows -->
+      <path d="M22 28C32 14 54 14 64 28" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="67,32 58,29 64,22" fill="#00f0ff"/>
+      <path d="M62 58C52 72 30 72 20 58" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="17,54 26,57 20,64" fill="#00f0ff"/>
+      <!-- Gold Coin Disc -->
+      <circle cx="42" cy="43" r="20" fill="url(#gold3d)" stroke="#fff3a1" stroke-width="2"/>
+      <circle cx="42" cy="43" r="14" fill="#e67e00" fill-opacity="0.35"/>
+      <!-- Flame Emblem -->
+      <path d="M42 31C46 36 49 39 49 44C49 48.5 45.8 52 42 52C38.2 52 35 48.5 35 44C35 41 37 38 39 36C39 39 41 40 42 38C43 36 42 33 42 31Z" fill="#ff2a85" stroke="#fff066" stroke-width="1.2"/>
+    </svg>`
+  }
+];
+
+const tasks = [
+ { name:"Daily check-in", desc:"Claim your daily TRON FLOW reward.", cat:"Daily", reward:10 },
+ { name:"Quick Web3 quiz", desc:"Answer a short blockchain knowledge quiz.", cat:"Quiz", reward:15 },
+ { name:"Watch featured spotlight", desc:"Preview a partner highlight video.", cat:"Video", reward:20 },
+ { name:"Join community channel", desc:"Follow verified TRON FLOW announcements.", cat:"Community", reward:12 }
+];
+
+const hotFlameSVG = `<svg viewBox="0 0 16 16" fill="none"><path d="M8.5 1.5C10.5 4 13 6.2 13 9.5C13 12.5 10.8 14.5 8 14.5C5.2 14.5 3 12.5 3 9.5C3 7.5 4.2 5.6 5.6 4.4C5.5 6.2 6.6 7 7.5 6.2C8.3 5.4 8.2 3.2 8.5 1.5Z" fill="#ffffff"/></svg>`;
+
+let coins = 0, tasksDone = 0, gamesPlayed = 0;
+let history = [];
+let dailyClaimed = false;
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+function showModal(title, text){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+name));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click', ()=>showPage(b.dataset.page)));
+
+function updateBalances(){
+  ['topCoins','statCoins','walletCoins'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.textContent = coins.toLocaleString();
+  });
+  document.getElementById('statTasks').textContent = tasksDone;
+  document.getElementById('statGames').textContent = gamesPlayed;
+  renderLeaderboard();
+}
+
+function addHistory(name, type, amount){
+  history.unshift({name, type, amount, status:'Credited'});
+  const body = document.getElementById('historyRows');
+  body.innerHTML = history.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.type)}</td><td style="color:var(--lime);font-weight:800">+${x.amount} Coins</td><td><span class="status">${x.status}</span></td></tr>`).join('');
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function claimDaily(){
+  if(dailyClaimed){
+    toast('Daily Reward already claimed in this session!');
+    return;
+  }
+  dailyClaimed = true;
+  coins += 10;
+  tasksDone++;
+  addHistory('Daily Reward Check-in', 'Daily Bonus', 10);
+  updateBalances();
+  document.getElementById('dailyCardTitle').textContent = 'Claimed ✓';
+  document.getElementById('dailyCardSub').textContent = '+10 Coins added';
+  toast('Daily Reward claimed! +10 Coins added.');
+}
+
+function showHowToPlay(){
+  showModal(
+    'How to Play • TRON FLOW',
+    '1. Play Games: Click any HOT game card or open Play Hub to launch mini-games and earn session coins.\n\n2. Daily Reward: Tap the Daily Reward card once per session for +10 bonus coins.\n\n3. Earn & Climb: Complete featured tasks to increase your balance and climb the Leaderboard.'
+  );
+}
+
+function bentoCardHTML(g, idx){
+  return `
+    <article class="ref-game-card ${g.theme}" onclick="launchBentoGame(${idx})">
+      <div class="ref-game-art">${g.art}</div>
+      <div class="ref-game-meta">
+        <h3>${escapeHTML(g.name)}</h3>
+        <p>${escapeHTML(g.desc)}</p>
+        <span class="hot-pill">${hotFlameSVG} HOT</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderBentoGames(){
+  const html = bentoGames.map((g,i)=>bentoCardHTML(g,i)).join('');
+  document.getElementById('bentoGameCards').innerHTML = html;
+
+  const q = (document.getElementById('gameSearch')?.value||'').toLowerCase();
+  const cat = document.getElementById('gameCategory')?.value||'all';
+  const filtered = bentoGames.filter(g=>(g.name+' '+g.desc+' '+g.cat).toLowerCase().includes(q)&&(cat==='all'||g.cat===cat));
+  document.getElementById('allGamesGrid').innerHTML = filtered.map(g=>bentoCardHTML(g, bentoGames.indexOf(g))).join('') || '<div class="empty">No matching games found.</div>';
+}
+
+function launchBentoGame(idx){
+  const g = bentoGames[idx];
+  if(!g) return;
+  openGameModal(g);
+}
+
+function taskCardHTML(t, idx){
+  return `
+    <article class="task">
+      <div class="task-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 4 14 11.5 14 10.5 22 20 10 12.5 10 13 2"/>
+        </svg>
+      </div>
+      <div>
+        <h3>${escapeHTML(t.name)}</h3>
+        <p>${escapeHTML(t.desc)} · ${escapeHTML(t.cat)}</p>
+      </div>
+      <div class="right">
+        <span class="reward">+${t.reward} Coins</span>
+        <button class="btn small" onclick="completeTask(${idx})">Start</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderTasks(){
+  const query = (document.getElementById('taskSearch')?.value || '').toLowerCase();
+  const cat = document.getElementById('taskCategory')?.value || 'all';
+  const filtered = tasks.filter(t => (t.name + ' ' + t.desc + ' ' + t.cat).toLowerCase().includes(query) && (cat === 'all' || t.cat === cat));
+  const allEl = document.getElementById('allTasks');
+  const homeEl = document.getElementById('homeTasks');
+  if(allEl) allEl.innerHTML = filtered.map(t => taskCardHTML(t, tasks.indexOf(t))).join('') || '<div class="empty">No matching tasks found.</div>';
+  if(homeEl) homeEl.innerHTML = tasks.slice(0, 4).map(t => taskCardHTML(t, tasks.indexOf(t))).join('');
+}
+
+function completeTask(idx){
+  const t = tasks[idx];
+  if(!t) return;
+  coins += t.reward;
+  tasksDone++;
+  addHistory(t.name, 'Task', t.reward);
+  updateBalances();
+  toast(`+${t.reward} Coins added from "${t.name}"!`);
+}
+
+function renderLeaderboard(){
+  const tbody = document.getElementById('leaderboardRows');
+  if(!tbody) return;
+  const playerName = document.getElementById('profileName')?.textContent || 'Guest Player';
+  const sampleBoard = [
+    { name: 'CyberNova', games: 42, points: 1480 },
+    { name: 'TronHunter', games: 35, points: 1210 },
+    { name: 'NeonValkyrie', games: 29, points: 960 },
+    { name: `${playerName} (You)`, games: gamesPlayed, points: coins }
+  ].sort((a, b) => b.points - a.points);
+
+  tbody.innerHTML = sampleBoard.map((row, idx) => `
+    <tr>
+      <td style="font-weight:900;color:${idx === 0 ? 'var(--gold)' : idx === 1 ? '#dce8ff' : idx === 2 ? '#ff9d55' : 'var(--cyan)'}">#${idx + 1}</td>
+      <td style="font-weight:750">${escapeHTML(row.name)}</td>
+      <td>${row.games}</td>
+      <td style="color:var(--lime);font-weight:850">${row.points.toLocaleString()} Coins</td>
+    </tr>
+  `).join('');
+}
+
+function copyAddress(){
+  const input = document.getElementById('withdrawAddress');
+  if(!input || !input.value.trim()){
+    toast('Paste a wallet address first.');
+    return;
+  }
+  input.select();
+  try {
+    document.execCommand('copy');
+    toast('Wallet address copied.');
+  } catch (e) {
+    toast('Select and copy the address manually.');
+  }
+}
+
+function previewWithdrawal(){
+  const address = document.getElementById('withdrawAddress')?.value.trim();
+  const network = document.getElementById('withdrawNetwork')?.value || 'TRON';
+  if(!address){
+    toast('Enter a destination wallet address first.');
+    return;
+  }
+  showModal('Withdrawal Preview', `Network: ${network}\nAddress: ${address}\n\nDemo preview only: no live transaction is broadcast.`);
+}
+
+function saveProfile(){
+  const name = document.getElementById('displayName')?.value.trim();
+  if(!name){
+    toast('Enter a display name.');
+    return;
+  }
+  document.getElementById('profileName').textContent = name;
+  const initial = name[0].toUpperCase();
+  document.getElementById('avatar').textContent = initial;
+  document.getElementById('profileAvatar').textContent = initial;
+  renderLeaderboard();
+  toast('Profile updated.');
+}
+
+/* =========================================================
+   PLAYABLE HTML5 CANVAS MINI-GAME + LIVE SCORE VALIDATION
+   ========================================================= */
+let activeGameConfig = bentoGames[0];
+let gmSession = null;
+let gmEvents = [];
+let gmScore = 0;
+let gmTimeLeft = 15;
+let gmRunning = false;
+let gmRafId = null;
+let gmLastFrame = 0;
+let gmSpawnTimer = 0;
+let gmItems = [];
+let gmPlayer = { x: 0.5, width: 0.16, height: 0.08 };
+const gmInput = { left: false, right: false };
+
+function seededRandom(seedHex) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedHex.length; i++) {
+    h ^= seedHex.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return function() {
+    h += 0x6D2B79F5;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let gmRng = Math.random;
+
+function resizeGameCanvas() {
+  const wrap = document.getElementById('gmCanvasWrap');
+  const canvas = document.getElementById('coinRushCanvas');
+  if (!wrap || !canvas) return;
+  const rect = wrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(190, Math.floor(rect.height * dpr));
+  drawCoinRushFrame();
+}
+
+function openGameModal(gameObj) {
+  activeGameConfig = gameObj || bentoGames[0];
+  gmRunning = false;
+  cancelAnimationFrame(gmRafId);
+  gmScore = 0;
+  gmEvents = [];
+  gmTimeLeft = 15;
+  gmItems = [];
+  gmPlayer.x = 0.5;
+
+  document.getElementById('gmTitle').textContent = `${activeGameConfig.name} — Live Arcade`;
+  document.getElementById('gmScore').textContent = '0';
+  document.getElementById('gmEvents').textContent = '0';
+  document.getElementById('gmTime').textContent = '15.0s';
+  document.getElementById('gmSessionTag').textContent = 'Session: Pending';
+  document.getElementById('gmSeedTag').textContent = 'Seed: —';
+  document.getElementById('gmTelemetryStatus').textContent = API_BASE
+    ? `Endpoint: ${API_BASE}/api/game/start`
+    : 'Endpoint: Local HMAC-SHA256 Verifier (Ready)';
+
+  const overlay = document.getElementById('gmOverlay');
+  overlay.classList.remove('hidden');
+  document.getElementById('gmOverlayTitle').textContent = `Launch ${activeGameConfig.name}`;
+  document.getElementById('gmOverlayDesc').textContent =
+    'Catch glowing TRON coins (+1 event) and dodge red bombs (-3s). Scores are validated via signed session events on completion.';
+  const startBtn = document.getElementById('gmStartBtn');
+  startBtn.disabled = false;
+  startBtn.textContent = 'Start Signed Session';
+
+  document.getElementById('gameModal').classList.add('show');
+  requestAnimationFrame(resizeGameCanvas);
+}
+
+function closeGameModal() {
+  gmRunning = false;
+  cancelAnimationFrame(gmRafId);
+  document.getElementById('gameModal').classList.remove('show');
+}
+
+async function startValidatedSession() {
+  const startBtn = document.getElementById('gmStartBtn');
+  startBtn.disabled = true;
+  startBtn.textContent = 'Signing Session...';
+
+  const initData = window.Telegram?.WebApp?.initData || '';
+  try {
+    let sessionData;
+    if (API_BASE) {
+      const res = await fetch(`${API_BASE}/api/game/start`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Telegram-Init-Data': initData
+        },
+        body: JSON.stringify({ gameId: activeGameConfig.name })
+      });
+      if (!res.ok) throw new Error('Backend session initialization failed');
+      sessionData = await res.json();
+    } else {
+      sessionData = await LocalVerificationServer.start(activeGameConfig.name, initData);
+    }
+
+    gmSession = sessionData;
+    gmRng = seededRandom(sessionData.seed || 'tronflow');
+    gmEvents = [];
+    gmScore = 0;
+    gmTimeLeft = 15;
+    gmItems = [];
+    gmPlayer.x = 0.5;
+    gmSpawnTimer = 0;
+    gmRunning = true;
+    gmLastFrame = performance.now();
+
+    document.getElementById('gmSessionTag').textContent = `ID: ${sessionData.sessionId.slice(0, 10)}`;
+    document.getElementById('gmSeedTag').textContent = `Seed: ${sessionData.seed.slice(0, 8)}…`;
+    document.getElementById('gmScore').textContent = '0';
+    document.getElementById('gmEvents').textContent = '0';
+    document.getElementById('gmOverlay').classList.add('hidden');
+
+    gmRafId = requestAnimationFrame(gameLoop);
+  } catch (err) {
+    startBtn.disabled = false;
+    startBtn.textContent = 'Retry Session';
+    toast(err.message || 'Could not start verified session.');
+  }
+}
+
+function gameLoop(now) {
+  if (!gmRunning) return;
+  const dt = Math.min(0.05, (now - gmLastFrame) / 1000);
+  gmLastFrame = now;
+
+  gmTimeLeft = Math.max(0, gmTimeLeft - dt);
+  document.getElementById('gmTime').textContent = gmTimeLeft.toFixed(1) + 's';
+
+  const speed = 0.95;
+  if (gmInput.left) gmPlayer.x -= speed * dt;
+  if (gmInput.right) gmPlayer.x += speed * dt;
+  gmPlayer.x = Math.max(gmPlayer.width / 2, Math.min(1 - gmPlayer.width / 2, gmPlayer.x));
+
+  gmSpawnTimer += dt;
+  if (gmSpawnTimer >= 0.42) {
+    gmSpawnTimer = 0;
+    const isBomb = gmRng() < 0.24;
+    gmItems.push({
+      x: 0.08 + gmRng() * 0.84,
+      y: -0.06,
+      vy: 0.46 + gmRng() * 0.28,
+      type: isBomb ? 'BOMB' : 'COIN'
+    });
+  }
+
+  for (let i = gmItems.length - 1; i >= 0; i--) {
+    const it = gmItems[i];
+    it.y += it.vy * dt;
+
+    const hitY = it.y >= 0.82 && it.y <= 0.95;
+    const hitX = Math.abs(it.x - gmPlayer.x) <= (gmPlayer.width * 0.56);
+
+    if (hitY && hitX) {
+      if (it.type === 'COIN') {
+        gmScore++;
+        gmEvents.push({ type: 'COIN_COLLECTED', t: Date.now() });
+        document.getElementById('gmScore').textContent = gmScore;
+        document.getElementById('gmEvents').textContent = gmEvents.length;
+      } else {
+        gmTimeLeft = Math.max(0, gmTimeLeft - 2.5);
+        gmEvents.push({ type: 'HAZARD_HIT', t: Date.now() });
+        document.getElementById('gmEvents').textContent = gmEvents.length;
+      }
+      gmItems.splice(i, 1);
+      continue;
+    }
+
+    if (it.y > 1.08) gmItems.splice(i, 1);
+  }
+
+  drawCoinRushFrame();
+
+  if (gmTimeLeft <= 0) {
+    finishValidatedSession();
+    return;
+  }
+  gmRafId = requestAnimationFrame(gameLoop);
+}
+
+function drawCoinRushFrame() {
+  const canvas = document.getElementById('coinRushCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Subtle neon grid lines
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.09)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < w; gx += w / 8) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+  }
+  for (let gy = 0; gy < h; gy += h / 5) {
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+  }
+
+  // Falling Coins & Hazards
+  for (const it of gmItems) {
+    const px = it.x * w;
+    const py = it.y * h;
+    const r = Math.max(10, w * 0.026);
+    if (it.type === 'COIN') {
+      ctx.save();
+      ctx.shadowColor = '#9eff00';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#ffb800';
+      ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff39c';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#071302';
+      ctx.font = `900 ${Math.round(r)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('T', px, py + 1);
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.shadowColor = '#ff2a6d';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#ff2a6d';
+      ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffd1df';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.round(r)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('!', px, py + 1);
+      ctx.restore();
+    }
+  }
+
+  // Player Collector Pod
+  const pw = gmPlayer.width * w;
+  const ph = Math.max(14, gmPlayer.height * h);
+  const px = gmPlayer.x * w - pw / 2;
+  const py = h * 0.86;
+
+  ctx.save();
+  ctx.shadowColor = '#00f0ff';
+  ctx.shadowBlur = 18;
+  const grad = ctx.createLinearGradient(px, py, px + pw, py);
+  grad.addColorStop(0, '#00f0ff');
+  grad.addColorStop(0.5, '#1668ff');
+  grad.addColorStop(1, '#9eff00');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, ph / 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+async function finishValidatedSession() {
+  gmRunning = false;
+  cancelAnimationFrame(gmRafId);
+
+  const overlay = document.getElementById('gmOverlay');
+  overlay.classList.remove('hidden');
+  document.getElementById('gmOverlayTitle').textContent = 'Verifying Score Telemetry...';
+  document.getElementById('gmOverlayDesc').textContent = `Validating ${gmEvents.length} timestamped gameplay events against session ${gmSession?.sessionId || ''}...`;
+  const startBtn = document.getElementById('gmStartBtn');
+  startBtn.disabled = true;
+  startBtn.textContent = 'Validating...';
+
+  const initData = window.Telegram?.WebApp?.initData || '';
+  try {
+    let result;
+    if (API_BASE) {
+      const res = await fetch(`${API_BASE}/api/game/finish`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Telegram-Init-Data': initData
+        },
+        body: JSON.stringify({
+          sessionId: gmSession.sessionId,
+          events: gmEvents
+        })
+      });
+      const data = await res.json();
+      result = res.ok ? { ok: true, ...data } : { ok: false, error: data.error || 'Verification failed' };
+    } else {
+      result = await LocalVerificationServer.finish({
+        sessionId: gmSession.sessionId,
+        events: gmEvents,
+        signature: gmSession.signature
+      });
+    }
+
+    if (result.ok) {
+      const earned = result.rewardCoins ?? activeGameConfig.reward;
+      gamesPlayed++;
+      if (typeof result.balance === 'number') {
+        coins = result.balance;
+      } else {
+        coins += earned;
+      }
+      addHistory(`${activeGameConfig.name} (Verified)`, 'Validated Game', earned);
+      updateBalances();
+
+      document.getElementById('gmOverlayTitle').textContent = `Verified! +${earned} Coins`;
+      document.getElementById('gmOverlayDesc').textContent =
+        `Server validated ${result.verifiedScore ?? gmScore} coin pickups across ${gmEvents.length} signed events. Balance updated.`;
+      document.getElementById('gmTelemetryStatus').textContent = `Status: VERIFIED (${gmSession.sessionId})`;
+      toast(`+${earned} Coins verified & credited!`);
+    } else {
+      document.getElementById('gmOverlayTitle').textContent = 'Verification Rejected';
+      document.getElementById('gmOverlayDesc').textContent = result.error || 'Session validation failed.';
+      document.getElementById('gmTelemetryStatus').textContent = `Status: REJECTED`;
+      toast(result.error || 'Score verification failed.');
+    }
+  } catch (err) {
+    document.getElementById('gmOverlayTitle').textContent = 'Network Error';
+    document.getElementById('gmOverlayDesc').textContent = 'Unable to reach score validation endpoint.';
+  } finally {
+    startBtn.disabled = false;
+    startBtn.textContent = 'Play Again';
+  }
+}
+
+// Keyboard, pointer drag, and resize listeners for HTML5 Canvas
+window.addEventListener('keydown', e => {
+  if (!gmRunning) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gmInput.left = true;
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gmInput.right = true;
+});
+window.addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gmInput.left = false;
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gmInput.right = false;
+});
+document.getElementById('gmCanvasWrap').addEventListener('pointermove', e => {
+  if (!gmRunning) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  gmPlayer.x = Math.max(0.08, Math.min(0.92, (e.clientX - rect.left) / rect.width));
+});
+window.addEventListener('resize', () => {
+  if (document.getElementById('gameModal').classList.contains('show')) resizeGameCanvas();
+});
+
+document.getElementById('taskSearch')?.addEventListener('input', renderTasks);
+document.getElementById('taskCategory')?.addEventListener('change', renderTasks);
+document.getElementById('gameSearch')?.addEventListener('input', renderBentoGames);
+document.getElementById('gameCategory')?.addEventListener('change', renderBentoGames);
+document.getElementById('globalSearch')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.trim();
+    showPage('games');
+    const gs = document.getElementById('gameSearch');
+    if (gs) gs.value = q;
+    renderBentoGames();
+  }
+});
+
+renderBentoGames();
+renderTasks();
+updateBalances();
+</script>
+</body>
+</html>
